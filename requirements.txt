@@ -1,15 +1,20 @@
-# PDF Translate Skill - 依赖包
+# PDF Translate Skill - Dependencies
 
-# 核心依赖
-pdfplumber>=0.10.0      # PDF文本提取
-reportlab>=4.0.0        # PDF生成
-pypdf>=3.0.0           # PDF处理
+# Core: PDF text extraction
+pdfplumber>=0.10.0
 
-# 可选依赖（OCR功能）
-# pytesseract>=0.3.10   # OCR文本识别
-# pdf2image>=1.16.0     # PDF转图像
+# Core: Markdown → PDF (v4.0 recommended engine)
+markdown>=3.5.0
+weasyprint>=60.0
 
-# 开发依赖
-# pytest>=7.0.0         # 单元测试
-# black>=23.0.0         # 代码格式化
-# flake8>=6.0.0         # 代码检查
+# Legacy: PDF generation (v3.0 and earlier)
+reportlab>=4.0.0
+pypdf>=3.0.0
+
+# Optional: OCR support
+# pytesseract>=0.3.10
+# pdf2image>=1.16.0
+
+# System dependencies (not pip-installable):
+# macOS:  brew install pango
+# Linux:  sudo apt install libpango1.0-dev

@@ -13,6 +13,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - 批量翻译工具
 - GUI界面
 
+## [4.0.0] - 2026-02-21
+
+### Added
+- 新增 `scripts/md2pdf.py` — 基于 weasyprint 的 Markdown → PDF 转换脚本
+- Markdown-first 工作流：先翻译为结构化 Markdown，再生成 PDF
+- 完整 CJK 字体 fallback（苹方 / 黑体 / 雅黑 / Noto Sans CJK）
+- 专业排版样式：深色代码块、交替行色表格、蓝色引用边框
+- A4 版面 + 自动分页 + 页码
+- macOS `DYLD_FALLBACK_LIBRARY_PATH` 自动检测（脚本内置）
+- 同时兼容 Cursor Skills 和 Claude Code Skills
+
+### Changed
+- PDF 引擎从 `reportlab` 切换为 `weasyprint`（支持完整 HTML/CSS 排版）
+- SKILL.md 重写为 v4.0.0，采用 6 步工作流
+- 依赖新增 `markdown` 和 `weasyprint`，系统需安装 `pango`
+- 旧版脚本 `translate_pdf.py`、`generate_complete_pdf.py` 保留但标记为旧版
+
+### Fixed
+- 修复代码块中文乱码（`<code>` / `<pre>` 添加 CJK 字体 fallback）
+- 修复列表、表格、引用块渲染失败问题（reportlab 不支持，weasyprint 原生支持）
+- 修复 macOS 上 weasyprint 找不到 `libgobject` 的问题
+
 ## [3.0.0] - 2026-02-02
 
 ### Added
@@ -94,21 +116,3 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - PDF生成功能
 - 自定义样式配置
 - 命令行参数支持
-
----
-
-## 版本说明
-
-- **[Unreleased]**: 正在开发中的功能
-- **[X.Y.Z]**: 已发布的版本（链接到GitHub Release）
-- **Added**: 新增功能
-- **Changed**: 功能变更
-- **Deprecated**: 即将废弃的功能
-- **Removed**: 已移除的功能
-- **Fixed**: Bug修复
-- **Security**: 安全问题修复
-
-## 链接
-
-- [版本历史详情](VERSION_HISTORY.md)
-- [GitHub Releases](https://github.com/yourusername/pdf-translate-skill/releases)
